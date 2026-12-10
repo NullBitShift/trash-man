@@ -4,7 +4,7 @@
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_xlt4b"]
 
-[node name="PlayArea" type="Polygon2D" unique_id=576256777]
+[node name="PlayArea" type="Polygon2D" unique_id=576256777 groups=["play_area"]]
 z_index = -2
 color = Color(0, 1, 0, 1)
 polygon = PackedVector2Array(0, 0, 500, 0, 500, 250, 0, 250)
