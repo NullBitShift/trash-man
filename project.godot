@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TrashMan"
-run/main_scene="uid://by7eioic034ei"
+run/main_scene="uid://oojsh6y4in0k"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="uid://dm8c7k26b3fby"
 

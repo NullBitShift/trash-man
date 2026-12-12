@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://oojsh6y4in0k"]
+
+[ext_resource type="PackedScene" uid="uid://by7eioic034ei" path="res://levels/sandbox.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node" unique_id=77226402]
+
+[node name="World" type="Node" parent="." unique_id=1122879759]
+
+[node name="Sandbox" parent="World" unique_id=294289494 instance=ExtResource("1_ig7tw")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1664926851]
