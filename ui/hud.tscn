@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://nhmsv3xbg3h1"]
+
+[ext_resource type="Script" uid="uid://ceekf04lf2pcv" path="res://ui/hud.gd" id="1_276te"]
+[ext_resource type="Texture2D" uid="uid://dlukl5cifcdip" path="res://vfx/coin_pop/trash_coin_pop_sheet.png" id="1_rbyyf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27sua"]
+atlas = ExtResource("1_rbyyf")
+region = Rect2(0, 0, 23, 23)
+
+[node name="HUD" type="CanvasLayer" unique_id=1152870399]
+script = ExtResource("1_276te")
+
+[node name="CoinCounter" type="HBoxContainer" parent="." unique_id=1049377371]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.5
+offset_top = 23.0
+offset_right = 35.5
+offset_bottom = 73.00001
+grow_horizontal = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="CoinIcon" type="TextureRect" parent="CoinCounter" unique_id=1037265483]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+texture = SubResource("AtlasTexture_27sua")
+stretch_mode = 5
+
+[node name="CoinAmount" type="Label" parent="CoinCounter" unique_id=1116206476]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "0"

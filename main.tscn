@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://oojsh6y4in0k"]
 
+[ext_resource type="Script" uid="uid://bxcmw6l8ktkil" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://by7eioic034ei" path="res://levels/sandbox.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://nhmsv3xbg3h1" path="res://ui/hud.tscn" id="2_0xm2m"]
+[ext_resource type="Resource" uid="uid://cbu0wpnqgabj7" path="res://resources/starting_progress.tres" id="2_1bvp3"]
 
 [node name="Main" type="Node" unique_id=77226402]
+script = ExtResource("1_h2yge")
+progression_data = ExtResource("2_1bvp3")
 
 [node name="World" type="Node" parent="." unique_id=1122879759]
 
 [node name="Sandbox" parent="World" unique_id=294289494 instance=ExtResource("1_ig7tw")]
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1664926851]
+[node name="HUD" parent="." unique_id=1152870399 instance=ExtResource("2_0xm2m")]

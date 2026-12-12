@@ -10,6 +10,10 @@ signal coins_changed(new_amount: int)
         if value != _coins:
             _coins = value
             coins_changed.emit(_coins)
+
+var coins: int:
+    get:
+        return _coins
         
 func add_coins(amount: int) -> void:
     _coins += amount
