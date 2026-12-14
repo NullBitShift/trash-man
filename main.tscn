@@ -5,9 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://nhmsv3xbg3h1" path="res://ui/hud.tscn" id="2_0xm2m"]
 [ext_resource type="Resource" uid="uid://cbu0wpnqgabj7" path="res://resources/starting_progress.tres" id="2_1bvp3"]
 
-[node name="Main" type="Node" unique_id=77226402]
+[node name="Main" type="Node" unique_id=77226402 node_paths=PackedStringArray("level")]
 script = ExtResource("1_h2yge")
 progression_data = ExtResource("2_1bvp3")
+level = NodePath("World/Sandbox")
 
 [node name="World" type="Node" parent="." unique_id=1122879759]
 

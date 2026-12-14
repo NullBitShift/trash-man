@@ -16,8 +16,8 @@ A casual, cozy, non-stressful clean-up game where players pick up trash, deposit
 - [x] **Trash Spawner & Variants:** Implement an automated spawner in the sandbox that randomly selects from the 3 trash sprite variants over time.
 - [x] **Shared Play Area:** Extract the boundary polygon and `NavigationRegion2D` from `TrashSpawner` into a shared play-area node for spawning and player navigation.
 - [x] **Player Boundary Confinement:** Constrain player movement to the shared play-area boundaries.
-- [ ] **Minimal Main Scene:** Add a `Main` scene that instances the sandbox as its level and provides a `CanvasLayer` for UI. Keep gameplay objects in the level; let the main scene own the shared `ProgressionData` and connect trash deposits to coin awards. Defer menus, saving, and level transitions.
-- [ ] **Barebones Coin HUD:** Implement a clean on-screen coin counter wired to `ProgressionData`.
+- [x] **Minimal Main Scene:** Add a `Main` scene that instances the sandbox as its level and provides a `CanvasLayer` for UI. Keep gameplay objects in the level; let the main scene own the shared `ProgressionData` and connect trash deposits to coin awards. Defer menus, saving, and level transitions.
+- [x] **Barebones Coin HUD:** Implement a clean on-screen coin counter wired to `ProgressionData`.
 
 ### Milestone 2: Vertical Slice
 *Focus: Economy, progression depth, and designed space.*

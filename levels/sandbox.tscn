@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://by7eioic034ei"]
 
+[ext_resource type="Script" uid="uid://ffgr3rqn6e8g" path="res://levels/sandbox.gd" id="1_0glgv"]
 [ext_resource type="PackedScene" uid="uid://cnw5vqgtuqsf1" path="res://entities/player/player.tscn" id="2_xf1sy"]
 [ext_resource type="PackedScene" uid="uid://bgmoqarhbcox1" path="res://objects/trash_spawner/trash_spawner.tscn" id="3_85hcc"]
 [ext_resource type="PackedScene" uid="uid://dp6dnuacwxj60" path="res://objects/trash_can/trash_can.tscn" id="3_xf1sy"]
 [ext_resource type="PackedScene" uid="uid://d1r2tg1wgenp0" path="res://objects/play_area/play_area.tscn" id="4_7he1i"]
 
 [node name="Sandbox" type="Node2D" unique_id=294289494]
+script = ExtResource("1_0glgv")
 
 [node name="Player" parent="." unique_id=1183082063 groups=["player"] instance=ExtResource("2_xf1sy")]
 position = Vector2(204, 92)
@@ -17,3 +19,5 @@ position = Vector2(251, 180)
 play_area = NodePath("../PlayArea")
 
 [node name="PlayArea" parent="." unique_id=1493667797 instance=ExtResource("4_7he1i")]
+
+[connection signal="trash_deposited" from="TrashCan" to="." method="_on_trash_can_trash_deposited"]

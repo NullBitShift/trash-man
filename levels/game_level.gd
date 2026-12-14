@@ -1,0 +1,4 @@
+class_name GameLevel
+extends Node2D
+
+signal trash_deposited(data: TrashData)
