@@ -1,4 +1,7 @@
+class_name PlayerController
 extends Node
+
+signal first_movement()
 
 @export var player_speed: float = 200.0
 @export var player_base_node: CharacterBody2D
@@ -7,6 +10,7 @@ extends Node
 
 var play_area: Polygon2D
 var bounds: Rect2
+var has_moved: bool = false
 
 func _ready() -> void:
 	await get_tree().process_frame
@@ -25,6 +29,10 @@ func _physics_process(delta: float) -> void:
 			input_vector,
 			delta
 		)
+
+	if not has_moved and input_vector != Vector2.ZERO:
+		has_moved = true
+		first_movement.emit()
 
 	player_base_node.move_and_slide()
 

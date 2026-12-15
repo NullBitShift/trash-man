@@ -22,9 +22,10 @@ shadow_offset = Vector2(2, 2)
 atlas = ExtResource("1_rbyyf")
 region = Rect2(0, 0, 23, 23)
 
-[node name="HUD" type="CanvasLayer" unique_id=1152870399 node_paths=PackedStringArray("coin_amount")]
+[node name="HUD" type="CanvasLayer" unique_id=1152870399 node_paths=PackedStringArray("coin_amount", "movement_prompt")]
 script = ExtResource("1_276te")
 coin_amount = NodePath("CoinPanel/CoinCounter/CoinAmount")
+movement_prompt = NodePath("MovementPrompt")
 
 [node name="CoinPanel" type="PanelContainer" parent="." unique_id=1927078403]
 anchors_preset = 5
