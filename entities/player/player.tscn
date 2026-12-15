@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://btphie4bjdhh8" path="res://resources/movement_strategy.gd" id="3_1ie0h"]
 [ext_resource type="Script" uid="uid://bat48hu7lrnlh" path="res://entities/player/collection_component.gd" id="4_5u6hq"]
 [ext_resource type="PackedScene" uid="uid://dheuh6pxeg3mv" path="res://objects/thrown_trash/thrown_trash.tscn" id="5_d4qa6"]
+[ext_resource type="Script" uid="uid://c7ya6uuihfjbr" path="res://resources/collection_data.gd" id="6_8fjmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nhypo"]
 size = Vector2(13, 2)
@@ -12,6 +13,11 @@ size = Vector2(13, 2)
 [sub_resource type="Resource" id="Resource_nhypo"]
 script = ExtResource("3_1ie0h")
 metadata/_custom_type_script = "uid://btphie4bjdhh8"
+
+[sub_resource type="Resource" id="Resource_fkugw"]
+script = ExtResource("6_8fjmc")
+max_trash_capacity = 2
+metadata/_custom_type_script = "uid://c7ya6uuihfjbr"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5u6hq"]
 size = Vector2(12, 15)
@@ -41,8 +47,8 @@ collision_mask = 2
 script = ExtResource("4_5u6hq")
 collection_marker = NodePath("CollectionMarker")
 thrown_trash_scene = ExtResource("5_d4qa6")
-max_trash_capacity = 2
 held_item = NodePath("CollectionMarker/HeldItem")
+trash_collected = SubResource("Resource_fkugw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionComponent" unique_id=2131317022]
 position = Vector2(0, 1.5)
@@ -52,6 +58,7 @@ shape = SubResource("RectangleShape2D_5u6hq")
 position = Vector2(10, -3)
 
 [node name="HeldItem" type="Sprite2D" parent="CollectionComponent/CollectionMarker" unique_id=363621426]
+scale = Vector2(0.25, 0.25)
 
 [node name="PickupArea" type="Area2D" parent="." unique_id=491004845 groups=["player"]]
 visible = false

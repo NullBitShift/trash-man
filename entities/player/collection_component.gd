@@ -50,9 +50,11 @@ func _play_full_feedback() -> void:
 		return
 
 	var tween := create_tween()
+	var original_scale: Vector2 = held_item.scale
+	var new_scale: Vector2 = original_scale * Vector2(1.5, 1.5)
 	for i in range(2):
-		tween.tween_property(held_item, "scale", Vector2(1.5, 1.5), 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.tween_property(held_item, "scale", new_scale, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tween.parallel().tween_property(held_item, "modulate", Color.RED, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.chain().tween_property(held_item, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.chain().tween_property(held_item, "scale", original_scale, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tween.parallel().tween_property(held_item, "modulate", Color.WHITE, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		
