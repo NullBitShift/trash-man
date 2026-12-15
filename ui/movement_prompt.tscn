@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://co8ujrifdl6j6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_movement_prompt"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 0.627451)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.2509804)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
+[node name="MovementPrompt" type="PanelContainer" unique_id=1227428037]
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 120.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_movement_prompt")
+
+[node name="MovementArrows" type="Label" parent="." unique_id=1108792253]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "▲
+◀  ▼  ▶"
+horizontal_alignment = 1
+vertical_alignment = 1
