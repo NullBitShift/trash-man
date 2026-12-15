@@ -11,13 +11,16 @@ script = ExtResource("1_0glgv")
 
 [node name="Player" parent="." unique_id=1183082063 groups=["player"] instance=ExtResource("2_xf1sy")]
 position = Vector2(204, 92)
+scale = Vector2(3, 3)
 
 [node name="TrashCan" parent="." unique_id=946715010 instance=ExtResource("3_xf1sy")]
 position = Vector2(251, 180)
+scale = Vector2(1.75, 1.75)
 
 [node name="TrashSpawner" parent="." unique_id=576256777 node_paths=PackedStringArray("play_area") instance=ExtResource("3_85hcc")]
 play_area = NodePath("../PlayArea")
 
 [node name="PlayArea" parent="." unique_id=1493667797 instance=ExtResource("4_7he1i")]
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
 
 [connection signal="trash_deposited" from="TrashCan" to="." method="_on_trash_can_trash_deposited"]
