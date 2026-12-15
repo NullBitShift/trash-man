@@ -1,6 +1,8 @@
 class_name CollectionComponent
 extends Area2D
 
+signal item_collected(data: TrashData)
+
 @export var collection_marker: Marker2D
 @export var thrown_trash_scene: PackedScene
 @export var held_item: Sprite2D
@@ -44,6 +46,7 @@ func _update_held_item() -> void:
 func _on_trash_picked_up(data: TrashData) -> void:
 	trash_collected.add_trash(data)
 	_update_held_item()
+	item_collected.emit(data)
 
 func _play_full_feedback() -> void:
 	if not held_item:

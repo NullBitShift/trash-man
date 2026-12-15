@@ -23,5 +23,7 @@ play_area = NodePath("../PlayArea")
 [node name="PlayArea" parent="." unique_id=1493667797 instance=ExtResource("4_7he1i")]
 polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
 
+[connection signal="item_collected" from="." to="TrashSpawner" method="spawn_followup_trash"]
 [connection signal="first_movement" from="Player" to="." method="_on_player_first_movement"]
+[connection signal="item_collected" from="Player" to="." method="_on_item_collected"]
 [connection signal="trash_deposited" from="TrashCan" to="." method="_on_trash_can_trash_deposited"]

@@ -7,8 +7,21 @@ extends Timer
 
 @onready var trash_container: Node2D = $SpawnedTrash
 
+var has_spawned_followup_trash: bool = false
+
+func spawn_followup_trash(_data: TrashData) -> void:
+	if has_spawned_followup_trash:
+		return
+	has_spawned_followup_trash = true
+	start_tutorial_spawn()
+
 func _ready() -> void:
-	start_spawn_timer()
+	start_tutorial_spawn()
+
+func start_tutorial_spawn() -> void:
+	wait_time = 0.1
+	one_shot = true
+	start()
 
 func pick_random_trash_data() -> TrashData:
 	return trash_data_choices[randi() % trash_data_choices.size()]
@@ -25,4 +38,3 @@ func _on_spawn_timer_timeout() -> void:
 	trash_instance.position = spawn_point
 	trash_instance.trash_data = trash_data
 	trash_container.add_child(trash_instance)
-	start()

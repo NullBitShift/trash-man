@@ -26,8 +26,9 @@ size = Vector2(12, 15)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_08t41"]
 size = Vector2(12, 15)
 
-[node name="Player" type="CharacterBody2D" unique_id=1183082063 node_paths=PackedStringArray("player_controller")]
+[node name="Player" type="CharacterBody2D" unique_id=1183082063 node_paths=PackedStringArray("collection_component", "player_controller")]
 script = ExtResource("1_qiwj3")
+collection_component = NodePath("CollectionComponent")
 player_controller = NodePath("PlayerController")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1366925000]
