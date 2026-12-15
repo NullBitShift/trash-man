@@ -3,32 +3,55 @@
 [ext_resource type="Script" uid="uid://ceekf04lf2pcv" path="res://ui/hud.gd" id="1_276te"]
 [ext_resource type="Texture2D" uid="uid://dlukl5cifcdip" path="res://vfx/coin_pop/trash_coin_pop_sheet.png" id="1_rbyyf"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_276te"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 0.627451)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.2509804)
+shadow_size = 4
+shadow_offset = Vector2(2, 2)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_27sua"]
 atlas = ExtResource("1_rbyyf")
 region = Rect2(0, 0, 23, 23)
 
-[node name="HUD" type="CanvasLayer" unique_id=1152870399]
+[node name="HUD" type="CanvasLayer" unique_id=1152870399 node_paths=PackedStringArray("coin_amount")]
 script = ExtResource("1_276te")
+coin_amount = NodePath("CoinPanel/CoinCounter/CoinAmount")
 
-[node name="CoinCounter" type="HBoxContainer" parent="." unique_id=1049377371]
+[node name="CoinPanel" type="PanelContainer" parent="." unique_id=1927078403]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -35.5
-offset_top = 23.0
-offset_right = 35.5
-offset_bottom = 73.00001
+offset_left = -75.0
+offset_top = 16.0
+offset_right = 75.0
+offset_bottom = 82.0
 grow_horizontal = 2
+pivot_offset = Vector2(75, 0)
+theme_override_styles/panel = SubResource("StyleBoxFlat_276te")
+
+[node name="CoinCounter" type="HBoxContainer" parent="CoinPanel" unique_id=1049377371]
+layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="CoinIcon" type="TextureRect" parent="CoinCounter" unique_id=1037265483]
+[node name="CoinIcon" type="TextureRect" parent="CoinPanel/CoinCounter" unique_id=1037265483]
 custom_minimum_size = Vector2(46, 46)
 layout_mode = 2
 texture = SubResource("AtlasTexture_27sua")
 stretch_mode = 5
 
-[node name="CoinAmount" type="Label" parent="CoinCounter" unique_id=1116206476]
+[node name="CoinAmount" type="Label" parent="CoinPanel/CoinCounter" unique_id=1116206476]
 layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.627451)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 36
 text = "0"

@@ -1,8 +1,7 @@
 class_name GameHUD
 extends CanvasLayer
 
-@onready var coin_amount: Label = $CoinCounter/CoinAmount
-
+@export var coin_amount: Label
 func bind_progression_data(progress_data: ProgressionData) -> void:
 	coin_amount.text = str(progress_data.coins)
 	progress_data.coins_changed.connect(_on_coins_changed)
