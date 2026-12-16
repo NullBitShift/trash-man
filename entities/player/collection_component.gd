@@ -2,6 +2,7 @@ class_name CollectionComponent
 extends Area2D
 
 signal item_collected(data: TrashData)
+signal collection_full()
 
 @export var collection_marker: Marker2D
 @export var thrown_trash_scene: PackedScene
@@ -21,7 +22,9 @@ func _on_area_entered(area: Area2D) -> void:
 
 func collect_trash(trash: Trash) -> void:
 	if trash_collected.is_collection_full(): 
-		_play_full_feedback()
+		if held_item:
+			await _play_full_feedback()
+		collection_full.emit()
 		return
 	
 	trash_collected.add_incoming_trash()
@@ -60,4 +63,5 @@ func _play_full_feedback() -> void:
 		tween.parallel().tween_property(held_item, "modulate", Color.RED, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tween.chain().tween_property(held_item, "scale", original_scale, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tween.parallel().tween_property(held_item, "modulate", Color.WHITE, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await tween.finished
 		

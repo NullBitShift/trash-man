@@ -8,6 +8,20 @@ signal cooldown_triggered()
 @export var coin_pop_scene: PackedScene
 @export var coin_pop_offset: Marker2D
 
+func reveal_for_tutorial() -> void:
+	await get_tree().create_timer(0.4).timeout
+	visible = true
+	set_deferred("monitorable", true)
+	var tween := create_tween()
+	var original_scale: Vector2 = scale
+	var new_scale: Vector2 = original_scale * Vector2(1.5, 1.5)
+	for i in range(2):
+		tween.tween_property(self, "scale", new_scale, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.chain().tween_property(self, "scale", original_scale, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await tween.finished
+
+
+
 func is_in_cooldown() -> bool:
 	return animation_sprite.is_playing()
 

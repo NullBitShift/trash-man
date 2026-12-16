@@ -8,6 +8,13 @@ extends Timer
 @onready var trash_container: Node2D = $SpawnedTrash
 
 var has_spawned_followup_trash: bool = false
+var normal_spawning_started: bool = false
+
+func resume_normal_spawning(_data: TrashData) -> void:
+	if normal_spawning_started:
+		return
+	normal_spawning_started = true
+	start_spawn_timer()
 
 func spawn_followup_trash(_data: TrashData) -> void:
 	if has_spawned_followup_trash:
@@ -33,8 +40,10 @@ func start_spawn_timer() -> void:
 
 func _on_spawn_timer_timeout() -> void:
 	var spawn_point: Vector2 = play_area.get_random_spawn_point()
-	var trash_instance: Node2D = trash_scene.instantiate()
+	var trash_instance: Trash = trash_scene.instantiate()
 	var trash_data: TrashData = pick_random_trash_data()
 	trash_instance.position = spawn_point
 	trash_instance.trash_data = trash_data
 	trash_container.add_child(trash_instance)
+	if not normal_spawning_started:
+		trash_instance.show_tutorial_hint()

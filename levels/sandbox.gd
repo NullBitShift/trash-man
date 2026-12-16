@@ -8,3 +8,7 @@ func _on_player_first_movement() -> void:
 
 func _on_item_collected(data: TrashData) -> void:
 	item_collected.emit(data)
+
+func _on_collection_full() -> void:
+	collection_full.emit()
+	
