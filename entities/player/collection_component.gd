@@ -7,11 +7,11 @@ signal collection_full()
 @export var collection_marker: Marker2D
 @export var thrown_trash_scene: PackedScene
 @export var held_item: Sprite2D
-@export var trash_collected: CollectionData
+@export var trash_collection: CollectionData
 
 func _ready() -> void:
-	if not trash_collected:
-		trash_collected = CollectionData.new()
+	if not trash_collection:
+		trash_collection = CollectionData.new()
 	_update_held_item()
 
 func _on_area_entered(area: Area2D) -> void:
@@ -21,33 +21,33 @@ func _on_area_entered(area: Area2D) -> void:
 		call_deferred("deposit_trash", area as TrashCan)
 
 func collect_trash(trash: Trash) -> void:
-	if trash_collected.is_collection_full(): 
+	if trash_collection.is_collection_full(): 
 		if held_item:
 			await _play_full_feedback()
 		collection_full.emit()
 		return
 	
-	trash_collected.add_incoming_trash()
+	trash_collection.add_incoming_trash()
 
 	if not trash.picked_up.is_connected(_on_trash_picked_up):
 		trash.picked_up.connect(_on_trash_picked_up, CONNECT_ONE_SHOT)
 	trash.pickup(collection_marker)
 
 func deposit_trash(trash_can: TrashCan) -> void:
-	if trash_collected.is_empty() or trash_can.is_in_cooldown():
+	if trash_collection.is_empty() or trash_can.is_in_cooldown():
 		return
 
-	var item = trash_collected.get_top_trash()
+	var item = trash_collection.get_top_trash()
 	if trash_can.deposit_trash(item, global_position, thrown_trash_scene):
-		trash_collected.remove_trash()
+		trash_collection.remove_trash()
 		_update_held_item()
 		
 func _update_held_item() -> void:
-	var top_trash = trash_collected.get_top_trash()
+	var top_trash = trash_collection.get_top_trash()
 	held_item.texture = top_trash.icon if top_trash else null
 
 func _on_trash_picked_up(data: TrashData) -> void:
-	trash_collected.add_trash(data)
+	trash_collection.add_trash(data)
 	_update_held_item()
 	trash_picked_up.emit(data)
 
