@@ -26,9 +26,9 @@ play_area = NodePath("../PlayArea")
 polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 648, 0, 648)
 
 [connection signal="collection_full" from="." to="TrashCan" method="reveal_for_tutorial"]
-[connection signal="item_collected" from="." to="TrashSpawner" method="spawn_followup_trash"]
+[connection signal="trash_picked_up" from="." to="TrashSpawner" method="spawn_followup_trash"]
 [connection signal="trash_deposited" from="." to="TrashSpawner" method="resume_normal_spawning"]
 [connection signal="collection_full" from="Player" to="." method="_on_collection_full"]
 [connection signal="first_movement" from="Player" to="." method="_on_player_first_movement"]
-[connection signal="item_collected" from="Player" to="." method="_on_item_collected"]
+[connection signal="trash_picked_up" from="Player" to="." method="_on_trash_picked_up"]
 [connection signal="trash_deposited" from="TrashCan" to="." method="_on_trash_can_trash_deposited"]
